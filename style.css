@@ -199,6 +199,10 @@ h2 {
 	object-position: center 55%;
 }
 
+.card-art.club {
+	object-position: center 45%;
+}
+
 .card-body {
 	padding: 1.25rem 1.5rem 1.5rem;
 	display: flex;
@@ -230,9 +234,18 @@ h3 .lappen {
 	color: #b03a27;
 }
 
+/* The green of the leaves in Vaulen IL's logo */
+h3 .samla {
+	color: #086b30;
+}
+
 @media (prefers-color-scheme: dark) {
 	h3 .lappen {
 		color: #ff8a73;
+	}
+
+	h3 .samla {
+		color: #6fd08f;
 	}
 }
 
