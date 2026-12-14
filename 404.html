@@ -8,7 +8,11 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 	<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
-	<link rel="stylesheet" href="/style.css" />
+	<link rel="stylesheet" href="/style.css?v=3" />
+	<script>
+		// The visitor's own light/dark choice (footer button), before first paint to avoid a flash
+		try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch {}
+	</script>
 	<!-- Cookieless visitor counts: https://minhule.goatcounter.com -->
 	<script data-goatcounter="https://minhule.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>

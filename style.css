@@ -1,30 +1,26 @@
 :root {
-	--sand: #fdf3e1;
-	--sand-2: #f8e4c3;
-	--ink: #23324a;
-	--muted: #5b6b80;
-	--turquoise: #14b8a6;
-	--lagoon: #0e7c86;
+	/* Light or dark from the device setting, unless the visitor picked one with the footer
+	   button (data-theme on <html>, set by the script in <head>) */
+	color-scheme: light dark;
+	--sand: light-dark(#fdf3e1, #0b1f2e);
+	--sand-2: light-dark(#f8e4c3, #10293b);
+	--ink: light-dark(#23324a, #f3ecdf);
+	--muted: light-dark(#5b6b80, #a9bccb);
+	--turquoise: light-dark(#14b8a6, #2dd4bf);
+	--lagoon: light-dark(#0e7c86, #5eead4);
 	--sunset: #ff8a3d;
 	--coral: #ff6b6b;
 	--pink: #ff8fab;
-	--card: #ffffff;
-	--shadow: 0 10px 30px rgb(14 124 134 / 0.15);
+	--card: light-dark(#ffffff, #13314a);
+	--shadow: 0 10px 30px light-dark(rgb(14 124 134 / 0.15), rgb(0 0 0 / 0.35));
+}
+
+:root[data-theme='light'] {
 	color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-	:root {
-		--sand: #0b1f2e;
-		--sand-2: #10293b;
-		--ink: #f3ecdf;
-		--muted: #a9bccb;
-		--turquoise: #2dd4bf;
-		--lagoon: #5eead4;
-		--card: #13314a;
-		--shadow: 0 10px 30px rgb(0 0 0 / 0.35);
-		color-scheme: dark;
-	}
+:root[data-theme='dark'] {
+	color-scheme: dark;
 }
 
 * {
@@ -231,22 +227,12 @@ h3 .stream {
 }
 
 h3 .lappen {
-	color: #b03a27;
+	color: light-dark(#b03a27, #ff8a73);
 }
 
 /* The green of the leaves in Vaulen IL's logo */
 h3 .samla {
-	color: #086b30;
-}
-
-@media (prefers-color-scheme: dark) {
-	h3 .lappen {
-		color: #ff8a73;
-	}
-
-	h3 .samla {
-		color: #6fd08f;
-	}
+	color: light-dark(#086b30, #6fd08f);
 }
 
 .button {
@@ -360,4 +346,33 @@ footer {
 	color: var(--muted);
 	font-size: 0.95rem;
 	background: linear-gradient(180deg, var(--sand), var(--sand-2));
+}
+
+/* Light/dark switch in the footer: an icon only, showing the mode you would switch to */
+.theme-toggle {
+	display: inline-grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	margin-top: 0.5rem;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: var(--muted);
+	cursor: pointer;
+}
+
+.theme-toggle:hover {
+	background: var(--card);
+	color: var(--ink);
+}
+
+.theme-toggle:focus-visible {
+	outline: 3px solid var(--turquoise);
+	outline-offset: 2px;
+}
+
+.theme-toggle svg {
+	width: 22px;
+	height: 22px;
 }
